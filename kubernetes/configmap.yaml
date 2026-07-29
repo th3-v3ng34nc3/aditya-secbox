@@ -1,0 +1,32 @@
+# ⚠️ VULNERABILITY: ConfigMap with sensitive data
+# ConfigMaps are NOT encrypted - data is stored in plaintext
+# Detectable by: AccuKnox KSPM
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: secbox-config
+  namespace: secbox-demo
+data:
+  # Application configuration
+  NODE_ENV: "production"
+  PORT: "3000"
+
+  # ⚠️ VULNERABILITY: Hardcoded credentials in ConfigMap
+  credentials.js: |
+    // SecBox credentials - DO NOT COMMIT
+    module.exports = {
+      aws: {
+        accessKeyId: 'AKIAIOSFODNN7EXAMPLE',
+        secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY'
+      },
+      database: {
+        password: 'S3cBox_DB_P@ss_2024!'
+      },
+      jwt: {
+        secret: 'secbox-jwt-secret-key-2024'
+      },
+      admin: {
+        backupUser: 'admin-backup',
+        backupPass: 'Backup!Admin@2024'
+      }
+    };

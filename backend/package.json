@@ -1,0 +1,21 @@
+{
+  "name": "secbox-backend",
+  "version": "1.0.0",
+  "description": "SecBox - intentionally vulnerable demo application backend",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest"
+  },
+  "author": "th3-v3ng34nc3 (Aditya Raj)",
+  "license": "MIT",
+  "dependencies": {
+    "sql.js": "^1.11.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0"
+  }
+}

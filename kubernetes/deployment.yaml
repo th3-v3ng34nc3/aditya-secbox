@@ -1,0 +1,117 @@
+# ⚠️ VULNERABILITY: K8s Security Misconfigurations
+# Detectable by: AccuKnox KSPM
+#
+# This manifest contains several intentional misconfigurations:
+# 1. Container running as root (Pod Security Policy violation)
+# 2. Privileged mode enabled
+# 3. hostNetwork: true (bypasses network policies)
+# 4. No resource limits (resource exhaustion risk)
+# 5. Secrets passed as environment variables (not mounted)
+# 6. Read-only root filesystem disabled
+# 7. No securityContext defined
+# 8. hostPID: true (process namespace sharing)
+# 9. Using latest tag (non-pinned version)
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secbox
+  namespace: secbox-demo
+  labels:
+    app: secbox
+    demo: security-vulnerable-app
+  annotations:
+    description: "SecBox - intentionally vulnerable security demo application"
+    maintainer: "th3-v3ng34nc3 (Aditya Raj)"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: secbox
+  template:
+    metadata:
+      labels:
+        app: secbox
+        version: latest
+    spec:
+      # ⚠️ VULNERABILITY: hostPID allows process namespace sharing
+      hostPID: true
+      # ⚠️ VULNERABILITY: hostNetwork bypasses network policies
+      hostNetwork: false
+      containers:
+        - name: secbox
+          # ⚠️ VULNERABILITY: Using 'latest' tag (not pinned to a specific version)
+          image: th3v3ng34nc3/secbox:latest
+          imagePullPolicy: Always
+          # ⚠️ VULNERABILITY: Privileged mode
+          securityContext:
+            privileged: true
+            runAsUser: 0
+            allowPrivilegeEscalation: true
+            readOnlyRootFilesystem: false
+            capabilities:
+              add:
+                - ALL
+              drop: []
+          ports:
+            - containerPort: 3000
+              name: http
+            - containerPort: 9229
+              name: debug
+          # ⚠️ VULNERABILITY: No resource limits or requests
+          # This could lead to resource exhaustion
+          resources: {}
+          # ⚠️ VULNERABILITY: Secrets passed as environment variables
+          # Should use mounted secrets instead
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: PORT
+              value: "3000"
+            - name: DB_PATH
+              value: "/app/data/secbox.db"
+            - name: JWT_SECRET
+              value: "secbox-jwt-secret-key-2024"
+            - name: AWS_ACCESS_KEY_ID
+              value: "AKIAIOSFODNN7EXAMPLE"
+            - name: AWS_SECRET_ACCESS_KEY
+              value: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+            - name: STRIPE_API_KEY
+              value: "sk_live_51H3h8kJAbc1234DefGhIjKlMnOpQrStUvWxYz"
+            - name: INTERNAL_API_URL
+              value: "http://internal-api.secbox.svc.cluster.local"
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+            # ⚠️ VULNERABILITY: Mounting sensitive credentials
+            - name: credentials
+              mountPath: /app/src/config/credentials.js
+              subPath: credentials.js
+            - name: gcp-secrets
+              mountPath: /app/src/secrets
+          # ⚠️ VULNERABILITY: Liveness probe uses potentially expensive endpoint
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+      volumes:
+        - name: data
+          # ⚠️ VULNERABILITY: HostPath volume for SQLite persistence
+          # Allows container access to host filesystem
+          hostPath:
+            path: /var/lib/secbox/data
+            type: DirectoryOrCreate
+        - name: credentials
+          configMap:
+            name: secbox-config
+        - name: gcp-secrets
+          secret:
+            secretName: secbox-gcp-secrets

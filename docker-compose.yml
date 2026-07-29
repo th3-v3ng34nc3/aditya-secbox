@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  secbox:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: th3v3ng34nc3/secbox:latest
+    container_name: secbox-demo
+    ports:
+      - "3000:3000"
+      - "9229:9229"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_PATH=/app/data/secbox.db
+      # ⚠️ VULNERABILITY: Secrets exposed as environment variables
+      - JWT_SECRET=secbox-jwt-secret-key-2024
+      - AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+      - AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+      - GCP_SERVICE_ACCOUNT=/app/secrets/gcp-service-account.json
+    volumes:
+      - secbox-data:/app/data
+    restart: unless-stopped
+    # ⚠️ VULNERABILITY: Privileged mode (security risk)
+    # privileged: true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  secbox-data:
+    driver: local

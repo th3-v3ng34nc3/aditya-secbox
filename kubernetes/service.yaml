@@ -1,0 +1,22 @@
+# ⚠️ VULNERABILITY: NodePort service type exposes to host network
+# ⚠️ VULNERABILITY: No network policy restricting access
+apiVersion: v1
+kind: Service
+metadata:
+  name: secbox-service
+  namespace: secbox-demo
+  labels:
+    app: secbox
+spec:
+  type: NodePort
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+      nodePort: 30080
+    - name: debug
+      port: 9229
+      targetPort: 9229
+      nodePort: 32229
+  selector:
+    app: secbox

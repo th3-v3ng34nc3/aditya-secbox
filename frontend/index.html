@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecBox — Security Demo Application</title>
+  <meta name="description" content="SecBox: An intentionally vulnerable application for demonstrating AccuKnox ASPM, KSPM, and CWPP capabilities.">
+  <meta name="author" content="th3-v3ng34nc3 (Aditya Raj)">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2306b6d4'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='18' font-weight='bold' fill='white'>S</text></svg>">
+</head>
+<body>
+  <!-- Background Effects -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <div class="logo-icon">S</div>
+      <span><span class="logo-sec">Sec</span><span class="logo-box">Box</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="dashboard.html">Dashboard <span class="nav-badge">16</span></a></li>
+      <li><a href="api-explorer.html">API Explorer</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge fade-in">
+      <span class="dot"></span>
+      Intentionally Vulnerable Demo
+    </div>
+
+    <h1 class="fade-in fade-in-delay-1">
+      Security<br>Demo Platform
+    </h1>
+
+    <p class="fade-in fade-in-delay-2">
+      A deliberately vulnerable web application purpose-built for demonstrating
+      <strong>AccuKnox ASPM</strong>, <strong>KSPM</strong>, and <strong>CWPP</strong>
+      capabilities in customer demo sessions. Contains 16+ realistic security
+      vulnerabilities spanning application, infrastructure, and cloud layers.
+    </p>
+
+    <div class="hero-actions fade-in fade-in-delay-3">
+      <a href="dashboard.html" class="btn btn-primary btn-lg">
+        <span>&#9763;</span>
+        View Dashboard
+      </a>
+      <a href="api-explorer.html" class="btn btn-secondary btn-lg">
+        <span>&#9881;</span>
+        API Explorer
+      </a>
+    </div>
+
+    <!-- Terminal Window -->
+    <div class="terminal-window fade-in fade-in-delay-4">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">secbox@demo ~ %</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="cmd-prompt">$</span> <span class="cmd-text">accuknox scan --target secbox-demo</span></div>
+        <div><span class="cmd-output">&#9654; Scanning application...</span></div>
+        <div><span class="cmd-output">&#9654; Found <span class="cmd-vuln">16 vulnerabilities</span></span></div>
+        <div><span class="cmd-output">&#9654; <span class="cmd-vuln">5 Critical</span> | <span class="cmd-vuln">4 High</span> | <span class="cmd-info">4 Medium</span> | <span class="cmd-info">3 Low</span></span></div>
+        <div><span class="cmd-output">&#9654; Detected by: <span class="cmd-info">ASPM</span> | <span class="cmd-info">KSPM</span> | <span class="cmd-info">CWPP</span></span></div>
+        <div><span class="cmd-prompt">$</span> <span class="terminal-cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vulnerabilities Section -->
+  <section class="section" id="vulnerabilities">
+    <div class="section-header fade-in">
+      <h2>Vulnerability <span class="highlight">Catalog</span></h2>
+      <p>16 intentionally planted vulnerabilities across application, infrastructure, and cloud layers</p>
+    </div>
+
+    <div class="vuln-grid" id="vulnGrid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section" id="features">
+    <div class="section-header fade-in">
+      <h2>AccuKnox <span class="highlight">Detection</span></h2>
+      <p>Each vulnerability is mapped to the AccuKnox product that detects it</p>
+    </div>
+
+    <div class="features">
+      <div class="feature-card fade-in fade-in-delay-1">
+        <div class="feature-icon blue">&#128752;</div>
+        <h3>ASPM</h3>
+        <p>Application Security Posture Management — detects code-level vulns, secrets, SQLi, XSS via SAST/DAST/SCA scanning.</p>
+      </div>
+      <div class="feature-card fade-in fade-in-delay-2">
+        <div class="feature-icon purple">&#9729;</div>
+        <h3>KSPM</h3>
+        <p>Kubernetes Security Posture Management — detects cluster misconfigs, pod security violations, network policy gaps.</p>
+      </div>
+      <div class="feature-card fade-in fade-in-delay-3">
+        <div class="feature-icon green">&#9889;</div>
+        <h3>CWPP</h3>
+        <p>Cloud Workload Protection Platform — detects runtime threats like command injection, SSRF, and container escapes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deployment Section -->
+  <section class="section" id="deployment">
+    <div class="section-header fade-in">
+      <h2>Deployment <span class="highlight">Options</span></h2>
+      <p>Deploy locally, on Kubernetes, or via Docker in minutes</p>
+    </div>
+
+    <div class="terminal-window fade-in fade-in-delay-1" style="max-width: 560px; margin: 0 auto;">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">terminal</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="cmd-prompt">#</span> <span class="cmd-text">Docker (recommended)</span></div>
+        <div><span class="cmd-prompt">$</span> <span class="cmd-text">docker compose up --build</span></div>
+        <div><span class="cmd-output">&#9654; Visit http://localhost:3000</span></div>
+        <div class="divider" style="margin: 10px 0; color: var(--text-muted);">───</div>
+        <div><span class="cmd-prompt">#</span> <span class="cmd-text">Kubernetes</span></div>
+        <div><span class="cmd-prompt">$</span> <span class="cmd-text">kubectl apply -f kubernetes/</span></div>
+        <div><span class="cmd-output">&#9654; namespace/secbox-demo created</span></div>
+        <div><span class="cmd-output">&#9654; deployment/secbox created</span></div>
+        <div><span class="cmd-output">&#9654; service/secbox-service created</span></div>
+        <div class="divider" style="margin: 10px 0; color: var(--text-muted);">───</div>
+        <div><span class="cmd-prompt">#</span> <span class="cmd-text">Or pull from DockerHub</span></div>
+        <div><span class="cmd-prompt">$</span> <span class="cmd-text">docker pull th3v3ng34nc3/secbox:latest</span></div>
+        <div><span class="cmd-prompt">$</span> <span class="terminal-cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">SecBox</div>
+      <p class="footer-copy">
+        Copyright &copy; 2026 <strong>th3-v3ng34nc3 (Aditya Raj)</strong>. All rights reserved.<br>
+        Built for AccuKnox ASPM, KSPM, and CWPP demonstrations.
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/th3-v3ng34nc3" target="_blank" rel="noopener">GitHub</a>
+        <span class="footer-sep">|</span>
+        <a href="dashboard.html">Dashboard</a>
+        <span class="footer-sep">|</span>
+        <a href="api-explorer.html">API Explorer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
